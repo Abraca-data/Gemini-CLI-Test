@@ -1,0 +1,35 @@
+{
+  "general": {
+    "autoAccept": false,
+    "checkpointing": {
+      "enabled": true
+    }
+  },
+  "mcpServers": {
+    "workspace-filesystem": {
+      "command": "mcp-server-filesystem",
+      "args": [
+        "/Users/tom.wright/workspace/ai-repos/Gemini-CLI-Test"
+      ],
+      "trust": false
+    },
+    "github-readonly": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "ghcr.io/github/github-mcp-server",
+        "stdio",
+        "--read-only",
+        "--toolsets=repos,pull_requests,issues"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "$GITHUB_PERSONAL_ACCESS_TOKEN"
+      },
+      "trust": false
+    }
+  }
+}
